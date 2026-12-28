@@ -1,0 +1,11 @@
+{
+  "description": {
+    "message": "Benachrichtigt dich, sobald eine beobachtete TikTok-Person einen neuen Beitrag postet, mit eingebautem Video-Bildschirm."
+  },
+  "cmdOpen": {
+    "message": "Lyras TikTok Notifier öffnen"
+  },
+  "cmdCheck": {
+    "message": "Jetzt auf neue Posts prüfen"
+  }
+}
