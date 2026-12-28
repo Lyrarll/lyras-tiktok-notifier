@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Lyras Mini-Bildschirm</title>
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="screen.css">
+<script src="i18n.js"></script>
+<script src="theme.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <svg class="mini-logo" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="29.5" fill="#14080f" stroke="#ff2d55" stroke-width="2.6"/>
+      <g fill="none" stroke="#ffe8ee" stroke-linecap="round">
+        <path d="M21 14 C14 28 19 45 32 47" stroke-width="3.6"/>
+        <path d="M43 14 C50 28 45 45 32 47" stroke-width="3.6"/>
+        <path d="M20.5 18.5 H43.5" stroke-width="3"/>
+        <g class="strings" stroke-width="2">
+          <line x1="25" y1="19" x2="25" y2="38"/><line x1="28.5" y1="19" x2="28.5" y2="41"/>
+          <line x1="32" y1="19" x2="32" y2="43"/><line x1="35.5" y1="19" x2="35.5" y2="41"/>
+          <line x1="39" y1="19" x2="39" y2="38"/>
+        </g>
+      </g>
+      <circle cx="21" cy="14" r="3.2" fill="#ffe8ee"/><circle cx="43" cy="14" r="3.2" fill="#ffe8ee"/>
+    </svg>
+    <select id="who"></select>
+    <button id="reload" class="btn sec mini round" title="Neu laden">↻</button>
+    <button id="openTab" class="btn sec mini round" title="Profil im normalen Tab öffnen">↗</button>
+  </header>
+
+  <div class="tabs three" id="modeTabs" data-on="watch">
+    <button id="modeVideos" class="on">Videos</button>
+    <button id="modeFresh">Neu<span id="freshCount" class="tabcount" hidden></span></button>
+    <button id="modeProfile">Profil</button>
+  </div>
+
+  <div class="frame-wrap">
+    <!-- Modus "Videos": eigene Kacheln, Abspielen im Einbett-Player -->
+    <section id="paneVideos" class="pane">
+      <div id="vStatus" class="screen-status"></div>
+      <div id="vGrid" class="grid"></div>
+    </section>
+
+    <!-- Modus "Neu": alles Ungesehene von allen Personen und die Merkliste -->
+    <section id="paneFresh" class="pane" hidden></section>
+
+    <!-- Modus "Profil": TikToks Profil-Einbettung -->
+    <section id="paneProfile" class="pane" hidden>
+      <iframe id="profileFrame" allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
+    </section>
+
+    <!-- Abspielfenster für ein einzelnes Video -->
+    <section id="player" class="player" hidden></section>
+  </div>
+
+  <p class="foot">Tippe ein Video an, um es hier abzuspielen. Klappt etwas nicht: ↗ öffnet das Profil im normalen Tab.</p>
+  <script src="player.js"></script>
+  <script src="lists.js"></script>
+  <script src="screen.js"></script>
+</body></html>

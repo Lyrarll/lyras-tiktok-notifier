@@ -1,0 +1,79 @@
+Lyras TikTok Notifier - Chrome-Erweiterung
+
+INSTALLATION / UPDATE
+1. chrome://extensions/ oeffnen, "Entwicklermodus" an.
+2. "Entpackte Erweiterung laden" -> diesen Ordner waehlen
+   (bei einem Update: den Ordner austauschen und bei der Erweiterung auf das Neu-laden-Symbol klicken).
+   Der Unterordner "icons" muss neben manifest.json liegen.
+3. Symbol anklicken, Benutzernamen oder Profil-Link eintragen, "Hinzufuegen".
+
+FUNKTION
+- Alle 30 Minuten (laenger einstellbar) wird jedes Profil abgefragt. Nur wenn das nicht klappt, wird es kurz in einem
+  Hintergrund-Tab geoeffnet. War Chrome laenger aus, wird etwa 1 Minute nach dem Start geprueft.
+- Beim ersten Check wird nur ein Startpunkt gesetzt. Benachrichtigt wird erst, wenn danach ein NEUER Post erscheint.
+- Unter "Beobachten" siehst du pro Person, wann zuletzt geprueft wurde und was dabei herauskam.
+- "Test-Benachrichtigung" prueft, ob Windows/Chrome Benachrichtigungen anzeigen.
+- Reiter "Bildschirm": Video-Kacheln der ausgewaehlten Person (Klick auf die Kachel spielt das Video direkt im Popup).
+- Neues Design mit Lyra-Symbol, Glow-Animationen an den Buttons ("Bewegung reduzieren" in Windows schaltet sie ab).
+
+NEU IN 1.17
+- "Alle abspielen" laedt das naechste Video schon im Voraus. Den Reiter "Neu" gibt es auch im Mini-Bildschirm.
+- Herz im Player: Video in die Merkliste (Reiter "Neu" > "Merkliste").
+- Zahnrad bei einer Person: neue Posts automatisch speichern, eigener Klang, Stichwoerter (nur dann melden).
+- Player: Tempo, Wiederholen und schwebendes Fenster (im Mini-Bildschirm oder eigenen Fenster). Im Popup schickt derselbe
+  Knopf das Video in den Mini-Bildschirm, weil sich das Popup beim Klick daneben schliesst.
+- Meldungen zeigen das Vorschaubild. Einstellungen > Sprache: Deutsch oder Englisch.
+
+REITER "NEU"
+- Zeigt alle neuen Videos von allen beobachteten Personen. "Alle abspielen" spielt sie nacheinander ab, das aelteste zuerst.
+- Ein Klick auf ein Video startet ab dort. Was abgespielt wurde, verschwindet aus der Liste.
+
+WENN KEINE BENACHRICHTIGUNG KOMMT
+- Test-Benachrichtigung klicken. Kommt auch die nicht: Windows-Einstellungen > System > Benachrichtigungen
+  (Chrome erlaubt? Fokus-Assistent/Nicht stoeren aus?) und chrome://settings/content/notifications.
+- Steht bei der Person "TikTok verlangt eine Verifizierung": tiktok.com einmal normal im Browser oeffnen und das Captcha loesen.
+- Fehlermeldungen: chrome://extensions > Lyras TikTok Notifier > "Service Worker" (Konsole).
+
+GRENZEN
+- Keine offizielle TikTok-Schnittstelle; bei Layout-Aenderungen kann die Erkennung ausfallen.
+- Private Profile koennen nicht gelesen werden. Chrome muss laufen.
+
+BENACHRICHTIGUNG OHNE TON / BANNER
+- Die Erweiterung spielt bei neuen Posts einen eigenen Lyra-Klang (Schalter im Popup unter "Beobachten").
+- Die Meldung bleibt sichtbar, bis du sie anklickst, und am Erweiterungssymbol erscheint ein roter Zaehler.
+- Erscheint trotzdem kein Banner: Windows-Einstellungen > System > Benachrichtigungen > Google Chrome:
+  "Benachrichtigungsbanner anzeigen" einschalten. Fokus-Assistent / Nicht stoeren ausschalten
+  (auch die automatische Regel "Wenn ich ein Spiel spiele").
+
+MINI-BILDSCHIRM (TikTok direkt in Chrome ansehen)
+- Popup > Reiter "Bildschirm" > "Mini-Bildschirm" oeffnet das Chrome-Seitenpanel (bleibt offen). "Eigenes Fenster" oeffnet
+  ein frei verschiebbares Fenster.
+- Reiter "Videos": Kacheln der neuesten Videos. Ein Klick spielt das Video im offiziellen TikTok-Einbett-Player ab.
+  Mit < und > (oder den Pfeiltasten) geht es zum naechsten Video, Esc schliesst den Player.
+  Leertaste = Pause, M = Ton. Der Regler-Knopf oben zeigt TikToks eigene Bedienung (Qualitaet, Tempo, Untertitel).
+- Das Popup schliesst Chrome, sobald du woanders hinklickst. Zum Weiterschauen nebenbei: Mini-Bildschirm nehmen.
+- Reiter "Profil": TikToks Profil-Einbettung (nicht jedes Profil erlaubt sie). Ein Klick auf ein Video darin spielt es
+  im Mini-Bildschirm ab (Skripte embed-main.js/embed-bridge.js laufen nur in diesem Frame, nicht auf anderen Webseiten).
+- Die normale TikTok-Seite laesst sich nicht sauber einbetten (Videos laufen dort nicht), daher der Einbett-Player.
+  Mit dem Pfeil-Symbol oben oeffnet sich das Profil im normalen Tab.
+- Der Hintergrund-Check oeffnet fuer wenige Sekunden einen angehefteten Tab - das ist das kurze Aufblitzen.
+
+WENN TIKTOK DEN PLAYER SPERRT ("Schau dir dieses Video bei TikTok an")
+- Dann laedt die Erweiterung das Video selbst ueber die normale TikTok-Seite (kurz geht ein angehefteter Tab auf) und spielt
+  es im gleichen Player. Nach 6 Stunden wird TikToks Player wieder probiert.
+- Hat der Ersteller Downloads ausgeschaltet, geht das nicht: dann das Video oben rechts auf TikTok oeffnen.
+
+VIDEOS HERUNTERLADEN
+- Im Player auf den Pfeil nach unten klicken. Das Video landet im normalen Download-Ordner von Chrome.
+- Genommen wird die hoechste Aufloesung, die TikTok ausliefert (oft 1080p). Diese Dateien sind haeufig H.265: Spielt
+  Windows sie nicht ab, VLC nehmen oder die HEVC-Erweiterung aus dem Microsoft Store installieren.
+- Dafuer oeffnet sich das Video fuer ein paar Sekunden in einem angehefteten Hintergrund-Tab.
+- Hat der Ersteller Downloads ausgeschaltet, geht es nicht; das steht dann im Player (und in den
+  Einstellungen unter "Protokoll"). Foto-Beitraege werden als Bilder in Originalgroesse gespeichert.
+- Bitte nur eigene Videos oder solche mit Erlaubnis weiterverwenden.
+
+RATELIMIT ("ratelimit triggered")
+- TikTok sperrt bei zu vielen Anfragen kurz. Die Erweiterung erkennt das, pausiert dann 30 Minuten (bei Wiederholung laenger) die
+  Pruefungen und zeigt den Grund an. Videos abspielen kannst du trotzdem versuchen. Profile und Vorschaubilder werden zwischengespeichert (45 Min. bzw. 12 Std.).
+- Geprueft wird hoechstens alle 30 Minuten. Ein Klick auf den Neu-laden-Pfeil im Mini-Bildschirm laedt immer frisch -
+  bitte nicht mehrfach hintereinander druecken.

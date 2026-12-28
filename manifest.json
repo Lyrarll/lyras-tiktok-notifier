@@ -1,0 +1,85 @@
+{
+  "manifest_version": 3,
+  "name": "Lyras TikTok Notifier",
+  "version": "1.17.1",
+  "description": "Benachrichtigt dich, sobald eine beobachtete TikTok-Person einen neuen Beitrag postet, mit eingebautem Video-Bildschirm.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "downloads",
+    "sidePanel",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://www.tiktok.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lyras TikTok Notifier",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "116",
+  "side_panel": {
+    "default_path": "screen.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.tiktok.com/embed/*"
+      ],
+      "js": [
+        "embed-main.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.tiktok.com/embed/*"
+      ],
+      "js": [
+        "embed-bridge.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "optional_host_permissions": [
+    "https://discord.com/*",
+    "https://discordapp.com/*",
+    "https://api.telegram.org/*"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "Command+Shift+L"
+      },
+      "description": "Lyras TikTok Notifier öffnen"
+    },
+    "check-now": {
+      "suggested_key": {
+        "default": "Alt+Shift+C",
+        "mac": "Alt+Shift+C"
+      },
+      "description": "Jetzt auf neue Posts prüfen"
+    }
+  }
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+<script src="i18n.js"></script>
+<script src="theme.js"></script>
+</head>
+<body>
+
+  <header class="head">
+    <div class="logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgl" cx="50%" cy="38%" r="70%">
+            <stop offset="0" stop-color="#4a1426"/>
+            <stop offset="1" stop-color="#14080f"/>
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="29.5" fill="url(#bgl)" stroke="#ff2d55" stroke-width="2.6"/>
+        <g fill="none" stroke="#ffe8ee" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 14 C14 28 19 45 32 47" stroke-width="3.6"/>
+          <path d="M43 14 C50 28 45 45 32 47" stroke-width="3.6"/>
+          <path d="M20.5 18.5 H43.5" stroke-width="3"/>
+          <g class="strings" stroke-width="2">
+            <line x1="25" y1="19" x2="25" y2="38"/>
+            <line x1="28.5" y1="19" x2="28.5" y2="41"/>
+            <line x1="32" y1="19" x2="32" y2="43"/>
+            <line x1="35.5" y1="19" x2="35.5" y2="41"/>
+            <line x1="39" y1="19" x2="39" y2="38"/>
+          </g>
+        </g>
+        <circle cx="21" cy="14" r="3.2" fill="#ffe8ee"/>
+        <circle cx="43" cy="14" r="3.2" fill="#ffe8ee"/>
+        <rect x="27" y="46" width="10" height="5.5" rx="2.75" fill="#ffe8ee"/>
+      </svg>
+    </div>
+    <div class="titles">
+      <h1>Lyras TikTok Notifier</h1>
+      <div class="sub"><span class="live"></span>Neue Posts · sofort gemeldet</div>
+    </div>
+  </header>
+
+  <div class="tabs four" id="tabs" data-on="watch">
+    <button id="tabWatch" class="on">Beobachten</button>
+    <button id="tabFresh">Neu<span id="freshCount" class="tabcount" hidden></span></button>
+    <button id="tabScreen">Bildschirm</button>
+    <button id="tabDesign">Einstellungen</button>
+  </div>
+
+  <!-- Startseite: nur das Wichtigste -->
+  <div id="viewWatch" class="view on">
+    <label for="u">TikTok-Benutzername oder Profil-Link</label>
+    <div class="input-row">
+      <input id="u" type="text" placeholder="z. B. khaby.lame" autocomplete="off" spellcheck="false">
+      <button id="add" class="btn primary icon-only" title="Hinzufügen">+</button>
+    </div>
+
+    <div id="limitBar" class="infobar" hidden></div>
+    <input id="q" type="text" class="slim" placeholder="Profile filtern …" autocomplete="off" spellcheck="false" hidden>
+
+    <ul id="list"></ul>
+
+    <div class="btn-row">
+      <button class="btn primary" id="checkNow">Jetzt prüfen</button>
+      <button class="btn sec" id="markAll" title="Alle neuen Posts als gesehen markieren">Alles gesehen</button>
+    </div>
+    <div id="nextCheck" class="hint"></div>
+  </div>
+
+  <!-- Alles Neue von allen Personen, spielt nacheinander ab -->
+  <div id="viewFresh" class="view"></div>
+
+  <div id="viewScreen" class="view">
+    <div class="input-row pick-row">
+      <select id="pick"></select>
+      <button class="btn sec icon-only" id="reloadVideos" title="Neu laden" aria-label="Neu laden">↻</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="openPanel">Mini-Bildschirm</button>
+      <button class="btn sec" id="openWindow">Eigenes Fenster</button>
+    </div>
+    <div id="screenStatus" class="screen-status"></div>
+    <div class="input-row filter-row">
+      <input id="vq" type="text" class="slim" placeholder="Videos durchsuchen …" autocomplete="off" spellcheck="false">
+      <select id="vdate" class="slim" title="Zeitraum">
+        <option value="0">Alle</option>
+        <option value="1">24 Std.</option>
+        <option value="7">7 Tage</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- Einstellungen: alles andere, immer nur ein Bereich offen -->
+  <div id="viewDesign" class="view">
+    <details class="more" open>
+      <summary>Benachrichtigung</summary>
+      <label for="iv">Prüfintervall (Minuten)</label>
+      <div class="input-row">
+        <input id="iv" type="number" min="30" value="30">
+        <button class="btn sec" id="save">Speichern</button>
+      </div>
+
+      <label for="soundChoice">Ton bei neuen Posts</label>
+      <div class="input-row">
+        <select id="soundChoice">
+          <option value="lyre">Lyra-Klang</option>
+          <option value="bell">Glocke</option>
+          <option value="pling">Pling</option>
+          <option value="harp">Harfe</option>
+          <option value="soft">Sanft</option>
+          <option value="system">Windows-Ton</option>
+          <option value="off">Stumm</option>
+        </select>
+        <button class="btn sec" id="testNotify">Test</button>
+      </div>
+
+      <div class="switch-row">
+        <span>Ruhezeit</span>
+        <label class="switch"><input type="checkbox" id="quietOn"><span class="slider"></span></label>
+      </div>
+      <div class="time-row" id="quietTimes">
+        <span>von</span><input type="time" id="qFrom" value="23:00">
+        <span>bis</span><input type="time" id="qTo" value="07:00">
+      </div>
+      <p class="hint">In der Ruhezeit werden neue Posts gesammelt und danach als eine Meldung gesendet.</p>
+    </details>
+
+    <details class="more" id="dRemote">
+      <summary>Meldung aufs Handy</summary>
+      <label for="rDiscord">Discord-Webhook-URL</label>
+      <input id="rDiscord" type="text" placeholder="https://discord.com/api/webhooks/…" autocomplete="off" spellcheck="false">
+      <label for="rTgToken">Telegram-Bot-Token</label>
+      <input id="rTgToken" type="text" placeholder="123456:ABC…" autocomplete="off" spellcheck="false">
+      <label for="rTgChat">Telegram-Chat-ID</label>
+      <input id="rTgChat" type="text" placeholder="z. B. 123456789" autocomplete="off" spellcheck="false">
+      <div class="btn-row">
+        <button class="btn primary" id="remoteSave">Speichern &amp; testen</button>
+        <button class="btn sec" id="remoteClear">Entfernen</button>
+      </div>
+      <p class="hint">Die Zugangsdaten bleiben nur in diesem Browser und sind nicht im Export enthalten. Discord oder Telegram allein reicht.</p>
+    </details>
+
+    <details class="more" id="dLang">
+      <summary>Sprache / Language</summary>
+      <select id="langSel" aria-label="Sprache / Language">
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+      </select>
+    </details>
+
+    <details class="more" id="dDesign">
+      <summary>Design</summary>
+      <label for="modeSel">Darstellung</label>
+      <select id="modeSel">
+        <option value="dark">Dunkel</option>
+        <option value="light">Hell</option>
+        <option value="auto">Automatisch (wie Windows)</option>
+      </select>
+
+      <label>Akzentfarbe</label>
+      <div class="swatches" id="swatches"></div>
+      <div class="color-row"><span>Eigene Farbe</span><input type="color" id="accentPick" value="#ff2d55"></div>
+
+      <label for="bgMode">Hintergrund</label>
+      <select id="bgMode">
+        <option value="default">Standard</option>
+        <option value="color">Einfarbig</option>
+        <option value="gradient">Farbverlauf</option>
+        <option value="image">Eigenes Bild</option>
+      </select>
+      <div class="color-row" id="bgRow1"><span id="bgLabel1">Farbe</span><input type="color" id="bg1" value="#14080f"></div>
+      <div class="color-row" id="bgRow2"><span>Zweite Farbe</span><input type="color" id="bg2" value="#3a1040"></div>
+      <div id="bgImageRow">
+        <div class="btn-row"><button class="btn sec" id="bgFileBtn">Bild wählen …</button></div>
+        <input type="file" id="bgFile" accept="image/*" hidden>
+        <label for="dim">Abdunkelung</label>
+        <input type="range" id="dim" min="0" max="85" value="55">
+        <p class="hint">Das Bild wird verkleinert gespeichert und liegt nur lokal in deinem Browser.</p>
+      </div>
+      <p class="hint" id="modeHint">Hell/Dunkel gilt für den Standard-Hintergrund. Bei eigener Farbe oder eigenem Bild passt sich die Schrift automatisch an.</p>
+
+      <div class="btn-row"><button class="btn sec" id="themeReset">Zurücksetzen</button></div>
+    </details>
+
+    <details class="more" id="dBackup">
+      <summary>Sichern &amp; Wiederherstellen</summary>
+      <div class="btn-row">
+        <button class="btn sec" id="exportBtn">Exportieren</button>
+        <button class="btn sec" id="importBtn">Importieren</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <p class="hint">Enthält Profile (mit allen Optionen), Merkliste und Einstellungen. Handy-Zugangsdaten und Design sind nicht dabei.</p>
+    </details>
+
+    <details class="more" id="dLog">
+      <summary>Protokoll</summary>
+      <div id="logBox" class="logbox"></div>
+      <div class="btn-row"><button class="btn sec" id="logClear">Protokoll leeren</button></div>
+    </details>
+  </div>
+
+  <section id="player" class="player" hidden></section>
+
+  <div id="status" class="toast"></div>
+  <script src="player.js"></script>
+  <script src="lists.js"></script>
+  <script src="popup.js"></script>
+</body></html>
