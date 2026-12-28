@@ -89,7 +89,7 @@ tabDesign.onclick = () => showTab('design');
 // ---------- Hilfsfunktionen ----------
 const SOUND_TONES = ['lyre', 'bell', 'pling', 'harp', 'soft'];
 function fmtTime(ts) {
-  return new Date(ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  return new Date(ts).toLocaleTimeString(LyraI18n.locale(), { hour: '2-digit', minute: '2-digit' });
 }
 function fmtDur(mins) {
   if (mins < 60) return mins + ' Min.';
@@ -620,7 +620,7 @@ async function renderLog() {
   errorLog.forEach((e) => {
     const d = document.createElement('div');
     const b = document.createElement('b');
-    b.textContent = new Date(e.ts).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + (e.name ? ' · @' + e.name : '');
+    b.textContent = new Date(e.ts).toLocaleString(LyraI18n.locale(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + (e.name ? ' · @' + e.name : '');
     d.append(b, document.createElement('br'), e.msg);
     logBox.appendChild(d);
   });

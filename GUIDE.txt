@@ -1,0 +1,36 @@
+Lyras TikTok Notifier - Chrome extension
+Full guide with pictures: https://github.com/Lyrarll/lyras-tiktok-notifier
+
+INSTALL
+1. Put this folder somewhere it can stay. Chrome needs it permanently.
+2. Open chrome://extensions and turn on "Developer mode" (top right).
+3. Click "Load unpacked" and choose this folder (the one that contains manifest.json).
+4. Click the lyre icon, enter a TikTok username or a profile link and press +.
+
+UPDATE
+1. Copy the new files into this same folder and replace the old ones. With a different folder you start with an empty list.
+2. Click the reload arrow on the extension in chrome://extensions.
+
+HOW IT WORKS
+- Every profile is checked about every 30 minutes while Chrome is running. The first check only remembers the latest post.
+- "New" shows all new videos from everyone. "Play all" plays them one after another, oldest first.
+- The gear next to a person: save new posts automatically, own sound, only notify for certain keywords.
+- The heart in the player saves a video for later ("New" > "Saved").
+- The language follows Chrome. You can change it in the settings under "Sprache / Language".
+
+KEYS IN THE PLAYER
+Space = pause, left/right = previous/next video, M = sound, Esc = close.
+Ctrl+Shift+L opens the extension, Alt+Shift+C checks for new posts now.
+
+IF SOMETHING DOES NOT WORK
+- No notifications: open the settings, then "Notification", and press "Test". If nothing shows up, turn on notifications for
+  Chrome in Windows Settings > System > Notifications and turn off "Do not disturb".
+- "TikTok is limiting requests right now": the extension waits on its own and tries again later.
+- "TikTok asks for a verification": open tiktok.com normally and solve the puzzle there.
+- A small tab opens for a moment: that is normal, it loads videos and profiles.
+- Windows cannot play a saved video: use the VLC player.
+
+GOOD TO KNOW
+- Private profiles do not work. Downloads only work if the creator allows them.
+- Do not re-upload other people's videos without their permission.
+- This is a private project and is not affiliated with TikTok.

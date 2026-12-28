@@ -22,7 +22,7 @@ NEU IN 1.17
 - Zahnrad bei einer Person: neue Posts automatisch speichern, eigener Klang, Stichwoerter (nur dann melden).
 - Player: Tempo, Wiederholen und schwebendes Fenster (im Mini-Bildschirm oder eigenen Fenster). Im Popup schickt derselbe
   Knopf das Video in den Mini-Bildschirm, weil sich das Popup beim Klick daneben schliesst.
-- Meldungen zeigen das Vorschaubild. Einstellungen > Sprache: Deutsch oder Englisch.
+- Meldungen zeigen das Vorschaubild. Die Sprache richtet sich nach Chrome, aendern geht unter Einstellungen > Sprache.
 
 REITER "NEU"
 - Zeigt alle neuen Videos von allen beobachteten Personen. "Alle abspielen" spielt sie nacheinander ab, das aelteste zuerst.

@@ -48,7 +48,7 @@ Chrome muss dafür laufen, das Fenster der Erweiterung nicht.
 
 **Aussehen**
 - Hell oder dunkel, eigene Farben, eigenes Hintergrundbild
-- Deutsch oder Englisch
+- Deutsch oder Englisch, je nach Sprache von Chrome. Ändern kannst du es in den Einstellungen.
 
 <img src="bilder/player.png" width="330" alt="Ein Video läuft im Mini-Bildschirm">
 

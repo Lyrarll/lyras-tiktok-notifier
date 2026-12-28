@@ -144,7 +144,7 @@ const TONES = ['lyre', 'bell', 'pling', 'harp', 'soft'];
 async function playSound(tone) {
   try {
     await ensureOffscreen();
-    chrome.runtime.sendMessage({ target: 'offscreen', type: 'play', tone: TONES.includes(tone) ? tone : 'lyre' });
+    await chrome.runtime.sendMessage({ target: 'offscreen', type: 'play', tone: TONES.includes(tone) ? tone : 'lyre' });
   } catch (e) {
     console.warn('Ton fehlgeschlagen:', e);
   }
@@ -538,7 +538,7 @@ async function resetRateLimitStrikes() {
   await chrome.storage.local.set({ rateLimitStrikes: 0 });
 }
 function rlMessage(until) {
-  const t = new Date(until).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  const t = new Date(until).toLocaleTimeString(LyraI18n.locale(), { hour: '2-digit', minute: '2-digit' });
   return 'TikTok hat die Anfragen vorübergehend begrenzt („ratelimit“). Pause bis ' + t + ' – bitte nicht ständig neu laden.';
 }
 async function tfetch(url) {
@@ -696,7 +696,7 @@ async function getVideos(name, force, cacheOnly) {
     if (c && c.items && c.items.length) {
       const items = c.items.slice(0, 12);
       await enrich(items, true);
-      const t = new Date(c.t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      const t = new Date(c.t).toLocaleTimeString(LyraI18n.locale(), { hour: '2-digit', minute: '2-digit' });
       return { items, note: '', info: 'Gespeicherte Ansicht von ' + t + ' – ↻ lädt neu.' };
     }
   }
@@ -709,7 +709,7 @@ async function getVideos(name, force, cacheOnly) {
     const c = profileCache[name];
     if (c && c.items && c.items.length) {
       items = c.items.slice(0, 12);
-      const t = new Date(c.t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const t = new Date(c.t).toLocaleString(LyraI18n.locale(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
       staleInfo = 'Gespeicherte Ansicht von ' + t + '. ';
     }
   }

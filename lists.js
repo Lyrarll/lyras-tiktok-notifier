@@ -17,7 +17,7 @@ function fmtAgo(ts) {
 }
 function fmtPostDate(t) {
   if (Date.now() - t < 7 * 86400000) return fmtAgo(t);
-  return new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
+  return new Date(t).toLocaleDateString(LyraI18n.locale(), { day: '2-digit', month: '2-digit', year: '2-digit' });
 }
 
 // ---------- Merkliste ----------

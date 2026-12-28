@@ -110,11 +110,13 @@
     return s;
   }
   const page = typeof document !== 'undefined';
-  const read = () => chrome.storage.sync.get('lang').then((r) => (r.lang === 'en' ? 'en' : 'de'));
+  // Ohne eigene Wahl gilt die Sprache von Chrome: Deutsch oder sonst Englisch
+  const pick = (l) => (l === 'de' || l === 'en' ? l : /^de\b/i.test(chrome.i18n.getUILanguage()) ? 'de' : 'en');
+  const read = () => chrome.storage.sync.get('lang').then((r) => pick(r.lang));
 
   if (page) {
     // localStorage ist sofort da, so blitzt beim Öffnen kein deutscher Text auf
-    lang = localStorage.getItem('lang') === 'en' ? 'en' : 'de';
+    lang = pick(localStorage.getItem('lang'));
     read().then((l) => { if (l !== lang) { localStorage.setItem('lang', l); location.reload(); } }).catch(() => {});
     if (lang === 'en') {
       document.documentElement.lang = 'en';
@@ -138,6 +140,7 @@
   self.LyraI18n = {
     t,
     lang: () => lang,
+    locale: () => (lang === 'en' ? 'en-GB' : 'de-DE'), // en-GB: Uhrzeiten wie 19:30
     // Für den Hintergrund: Sprache frisch lesen (er schläft oft ein und startet neu)
     load: async () => { try { lang = await read(); } catch (e) {} },
     set: async (l) => { localStorage.setItem('lang', l); await chrome.storage.sync.set({ lang: l }); }

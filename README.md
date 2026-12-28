@@ -21,8 +21,7 @@ A Chrome extension that tells you when your favorite people post something new o
 ## Get started
 
 1. Click the lyre icon.
-2. The extension starts in German. To switch, open the last tab (**Einstellungen**) > **Sprache / Language** > **English**.
-3. Go back to the first tab, enter a TikTok username or a profile link and press **+**.
+2. Enter a TikTok username or a profile link and press **+**.
 
 That's it. New posts are checked about every 30 minutes. The first check only remembers the latest post, and you get notified about everything after that.
 
@@ -50,7 +49,7 @@ Chrome has to be running, but the extension window does not have to be open.
 
 **Look**
 - Light or dark, your own colors, your own background image
-- English or German
+- English or German, depending on your Chrome. You can change it in the settings.
 
 <img src="images/player.png" width="330" alt="A video playing in the mini screen">
 
