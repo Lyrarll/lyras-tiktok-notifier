@@ -1,108 +1,94 @@
-![Lyras TikTok Notifier](bilder/titelbild.png)
+![Lyras TikTok Notifier](images/title.png)
 
 # Lyras TikTok Notifier
 
-Eine Chrome-Erweiterung, die dir Bescheid sagt, wenn deine Lieblingsleute auf TikTok etwas Neues posten. Die Videos schaust du direkt in Chrome an, ohne TikTok zu öffnen und ohne Anmeldung.
+A Chrome extension that tells you when your favorite people post something new on TikTok. You watch the videos right in Chrome, no login needed.
 
-### [⬇ Neueste Version herunterladen](https://github.com/Lyrarll/lyras-tiktok-notifier/releases/latest/download/Lyras-TikTok-Notifier.zip)
+### [⬇ Download the latest version](https://github.com/Lyrarll/lyras-tiktok-notifier/releases/latest/download/Lyras-TikTok-Notifier.zip)
 
-[English version below](#english)
+[Deutsche Anleitung](README.de.md)
 
-## Installieren
+## Install
 
-1. Lade die ZIP oben herunter und **entpacke sie** (Rechtsklick > „Alle extrahieren“). Leg den Ordner irgendwohin, wo er bleiben kann, zum Beispiel in deine Dokumente. Chrome braucht ihn dauerhaft.
-2. Gib in Chrome oben in die Adresszeile `chrome://extensions` ein.
-3. Schalte oben rechts den **Entwicklermodus** ein (1 im Bild).
-4. Klick auf **Entpackte Erweiterung laden** (2 im Bild) und wähle den entpackten Ordner aus. Es ist der richtige, wenn die Datei `manifest.json` direkt darin liegt.
-5. Klick oben in Chrome auf das Puzzleteil und dann auf die Stecknadel neben „Lyras TikTok Notifier“. So bleibt das Symbol immer sichtbar.
+1. Download the ZIP above and **extract it** (right-click > "Extract All"). Put the folder somewhere it can stay, for example in your documents. Chrome needs it permanently.
+2. Type `chrome://extensions` into the address bar in Chrome.
+3. Turn on **Developer mode** at the top right (1 in the picture).
+4. Click **Load unpacked** (2 in the picture) and choose the extracted folder. It is the right one if the file `manifest.json` is directly inside.
+5. Click the puzzle piece at the top of Chrome, then the pin next to "Lyras TikTok Notifier". That keeps the icon visible.
 
-![Entwicklermodus einschalten und Ordner laden](bilder/installieren.png)
+![Turn on developer mode and load the folder](images/install.png)
 
-## Loslegen
+## Get started
 
-1. Klick auf das Lyra-Symbol.
-2. Trag einen TikTok-Namen oder den Link zu einem Profil ein und drück auf **+**.
-3. Fertig. Ab jetzt wird etwa alle 30 Minuten nachgeschaut. Beim ersten Mal merkt sich die Erweiterung nur den neuesten Post, gemeldet wird alles, was danach kommt.
+1. Click the lyre icon.
+2. The extension starts in German. To switch, open the last tab (**Einstellungen**) > **Sprache / Language** > **English**.
+3. Go back to the first tab, enter a TikTok username or a profile link and press **+**.
 
-Chrome muss dafür laufen, das Fenster der Erweiterung nicht.
+That's it. New posts are checked about every 30 minutes. The first check only remembers the latest post, and you get notified about everything after that.
 
-## Was sie kann
+Chrome has to be running, but the extension window does not have to be open.
 
-<img src="bilder/beobachten.png" width="270" alt="Liste der beobachteten Personen"> <img src="bilder/neu.png" width="270" alt="Alle neuen Videos"> <img src="bilder/einstellungen.png" width="270" alt="Einstellungen">
+## What it can do
 
-**Beobachten**
-- Meldung mit Vorschaubild und Ton, sobald ein neuer Post gefunden wird
-- Das Zahnrad bei jeder Person: neue Posts automatisch speichern, eigener Klang, nur bei bestimmten Stichwörtern melden
-- Ruhezeit: Nachts wird gesammelt, morgens kommt eine einzige Meldung
-- Auf Wunsch auch aufs Handy, über Discord oder Telegram
+<img src="images/watching.png" width="270" alt="List of people you watch"> <img src="images/new.png" width="270" alt="All new videos"> <img src="images/settings.png" width="270" alt="Settings">
 
-**Anschauen**
-- Der Reiter „Neu“ spielt alles Neue von allen Personen nacheinander ab
-- Tempo, Wiederholen, Vollbild und ein schwebendes Fenster zum Nebenbeischauen
-- Mini-Bildschirm an der Seite von Chrome, der beim Surfen offen bleibt
-- Mit dem Herz landen Videos in deiner Merkliste
+**Watching**
+- Notification with preview image and sound when a new post is found
+- The gear next to each person: save new posts automatically, pick a sound, or only get notified for certain keywords
+- Quiet hours: posts are collected and sent as one notification afterwards
+- Notifications on your phone through Discord or Telegram, if you want
 
-**Herunterladen**
-- In der besten Qualität, die TikTok liefert, normalerweise ohne Wasserzeichen
-- Nur, wenn der Ersteller das Herunterladen erlaubt
+**Playing**
+- The "New" tab plays everything new from everyone, one after another
+- Speed, repeat, full screen and a floating window
+- A mini screen at the side of Chrome that stays open while you browse
+- Press the heart to save videos for later
 
-**Aussehen**
-- Hell oder dunkel, eigene Farben, eigenes Hintergrundbild
-- Deutsch oder Englisch
+**Downloading**
+- In the best quality TikTok delivers, normally without a watermark
+- Only if the creator allows downloads
 
-<img src="bilder/player.png" width="330" alt="Ein Video läuft im Mini-Bildschirm">
+**Look**
+- Light or dark, your own colors, your own background image
+- English or German
 
-## Tasten im Player
+<img src="images/player.png" width="330" alt="A video playing in the mini screen">
 
-| Taste | Was passiert |
+## Keys in the player
+
+| Key | What it does |
 | --- | --- |
-| Leertaste | Pause und weiter |
-| ← und → | voriges und nächstes Video |
-| M | Ton an und aus |
-| Esc | Player schließen |
-| Strg + Umschalt + L | Erweiterung öffnen |
-| Alt + Umschalt + C | sofort nach neuen Posts schauen |
+| Space | pause and resume |
+| ← and → | previous and next video |
+| M | sound on and off |
+| Esc | close the player |
+| Ctrl + Shift + L | open the extension |
+| Alt + Shift + C | check for new posts now |
 
-## Aktualisieren
+## Update
 
-Gibt es eine neue Version, steht das oben in der Erweiterung.
+When there is a new version, the extension tells you at the top.
 
-1. Lade die neue ZIP herunter und entpacke sie.
-2. Kopiere den Inhalt **in deinen alten Ordner** und ersetze die Dateien. Nimmst du einen anderen Ordner, fängst du mit einer leeren Liste an.
-3. Klick in `chrome://extensions` bei der Erweiterung auf den Neu-laden-Pfeil.
+1. Download the new ZIP and extract it.
+2. Copy the contents **into your old folder** and replace the files. If you use a different folder, you start with an empty list.
+3. In `chrome://extensions`, click the reload arrow on the extension.
 
-## Wenn etwas nicht klappt
+## If something does not work
 
-**Es kommt keine Meldung.** Drück in den Einstellungen unter „Benachrichtigung“ auf „Test“. Kommt nichts, sind Meldungen von Chrome in Windows aus: Windows-Einstellungen > System > Benachrichtigungen. Auch „Nicht stören“ blockiert sie.
+**No notifications.** Open the settings, then "Notification", and press "Test". If nothing shows up, Chrome notifications are turned off in Windows: Windows Settings > System > Notifications. "Do not disturb" blocks them too.
 
-**„TikTok begrenzt gerade die Anfragen“.** TikTok macht bei zu vielen Anfragen kurz dicht. Die Erweiterung wartet von selbst und probiert es später wieder.
+**"TikTok is limiting requests right now".** TikTok blocks for a while when there are too many requests. The extension waits on its own and tries again later.
 
-**„TikTok verlangt eine Verifizierung“.** Öffne tiktok.com einmal ganz normal und löse dort die Aufgabe.
+**"TikTok asks for a verification".** Open tiktok.com normally and solve the puzzle there.
 
-**Kurz geht ein kleiner Tab auf.** Das ist normal. So holt sich die Erweiterung Videos und Profile, danach schließt er sich.
+**A small tab opens for a moment.** That is normal. The extension uses it to load videos and profiles, then it closes again.
 
-**Windows spielt ein gespeichertes Video nicht ab.** Nimm den [VLC Player](https://www.videolan.org/vlc/).
+**Windows cannot play a saved video.** Use the [VLC player](https://www.videolan.org/vlc/).
 
-## Gut zu wissen
+## Good to know
 
-- Private Profile gehen nicht.
-- Deine Listen und Einstellungen bleiben in deinem Chrome. Ist bei dir die Chrome-Synchronisierung an, gleicht Chrome die Personenliste zwischen deinen Geräten ab.
-- Die Erweiterung fragt TikTok ab und höchstens alle 12 Stunden GitHub, ob es eine neue Version gibt. Discord und Telegram nur, wenn du sie einrichtest.
-- Das ist ein privates Projekt und gehört nicht zu TikTok. Ändert TikTok seine Seite, kann etwas ausfallen.
-- Videos gehören den Leuten, die sie gemacht haben. Lade nichts ohne ihre Erlaubnis woanders hoch.
-
----
-
-## English
-
-A Chrome extension that tells you when people you follow post something new on TikTok. Watch the videos right in Chrome, no login needed.
-
-1. [Download the ZIP](https://github.com/Lyrarll/lyras-tiktok-notifier/releases/latest/download/Lyras-TikTok-Notifier.zip) and extract it to a folder you will keep.
-2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the extracted folder (the one that contains `manifest.json`).
-4. Click the lyre icon, then switch the language: last tab > **Sprache / Language** > **English**.
-5. Enter a TikTok username and press **+**. New posts are checked about every 30 minutes while Chrome is running.
-
-To update, replace the files in the same folder and press the reload arrow in `chrome://extensions`.
-
-This is a private project and is not affiliated with TikTok. Downloads only work if the creator allows them. Please do not re-upload other people's videos without permission.
+- Private profiles do not work.
+- Your lists and settings stay in your Chrome. If Chrome sync is on, Chrome shares the list of people between your devices.
+- The extension contacts TikTok, and GitHub at most every 12 hours to look for a new version. It only contacts Discord and Telegram if you set them up.
+- This is a private project and is not affiliated with TikTok. If TikTok changes its site, something may stop working.
+- Videos belong to the people who made them. Do not re-upload anything without their permission.
