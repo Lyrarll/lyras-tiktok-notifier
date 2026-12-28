@@ -1,0 +1,11 @@
+{
+  "description": {
+    "message": "Notifies you when someone you watch on TikTok posts something new, with a built-in video screen."
+  },
+  "cmdOpen": {
+    "message": "Open Lyras TikTok Notifier"
+  },
+  "cmdCheck": {
+    "message": "Check for new posts now"
+  }
+}
